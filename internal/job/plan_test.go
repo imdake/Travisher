@@ -1,6 +1,7 @@
 package job
 
 import (
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -163,9 +164,11 @@ func TestMergeAudioSubtitlePictureGIF(t *testing.T) {
 }
 
 func TestUniquePathAndQuote(t *testing.T) {
-	seen := map[string]bool{"/tmp/a_转码.mp4": true}
-	got := UniquePath("/tmp", "a_转码", ".mp4", func(p string) bool { return seen[p] })
-	if got != "/tmp/a_转码_2.mp4" {
+	dir := filepath.Join(string(filepath.Separator), "tmp")
+	seen := map[string]bool{filepath.Join(dir, "a_转码.mp4"): true}
+	got := UniquePath(dir, "a_转码", ".mp4", func(p string) bool { return seen[p] })
+	want := filepath.Join(dir, "a_转码_2.mp4")
+	if got != want {
 		t.Fatalf("%s", got)
 	}
 	q := Display("/bin/ffmpeg", []string{"-i", "海边 日落.mp4"})

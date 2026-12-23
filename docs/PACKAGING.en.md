@@ -36,10 +36,11 @@ wails3 build
 wails3 package
 ```
 
-On macOS, `wails3 package` creates a `.app`, copies FFmpeg into `Contents/Resources/ffmpeg`, and applies an ad-hoc signature. For a disk image:
+On macOS, `wails3 package` creates a `.app`, copies FFmpeg into `Contents/Resources/ffmpeg`, and applies an ad-hoc signature. A universal package includes both Apple silicon and Intel FFmpeg. For a disk image:
 
 ```bash
 wails3 task darwin:package:dmg
+wails3 task darwin:package:universal:dmg
 ```
 
 Windows produces an NSIS installer. Linux produces AppImage, deb, rpm, and similar artifacts in `bin/`.

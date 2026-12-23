@@ -36,10 +36,11 @@ wails3 build
 wails3 package
 ```
 
-macOS 的 `wails3 package` 会生成 `.app`，把 FFmpeg 放进 `Contents/Resources/ffmpeg`，并做临时签名。需要磁盘镜像时：
+macOS 的 `wails3 package` 会生成 `.app`，把 FFmpeg 放进 `Contents/Resources/ffmpeg`，并做临时签名。通用包会同时放入 Apple 芯片和 Intel 的 FFmpeg。需要磁盘镜像时：
 
 ```bash
 wails3 task darwin:package:dmg
+wails3 task darwin:package:universal:dmg
 ```
 
 Windows 会生成 NSIS 安装包，Linux 会生成 AppImage、deb、rpm 等产物，输出在 `bin/`。

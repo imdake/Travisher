@@ -130,11 +130,20 @@ tasks:
       - task: build:universal
     cmds:
       - task: create:app:bundle
+        vars:
+          ARCH: universal
 
   package:dmg:
     summary: Packages the application into a styled `.dmg`
     deps:
       - task: package
+    cmds:
+      - task: create:dmg
+
+  package:universal:dmg:
+    summary: Packages the universal application into a styled `.dmg`
+    deps:
+      - task: package:universal
     cmds:
       - task: create:dmg
 
