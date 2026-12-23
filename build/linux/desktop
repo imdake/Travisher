@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Name=Travisher
+Comment=本地音视频处理
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/travisher %u
+Terminal=false
+Type=Application
+Icon=travisher
+Categories=Utility;
+StartupWMClass=travisher

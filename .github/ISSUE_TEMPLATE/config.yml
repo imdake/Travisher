@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全报告 / Security report
+    url: https://github.com/imdake/Travisher/security/advisories/new
+    about: 请不要在公开 issue 里披露可被利用的漏洞细节 / Please do not disclose exploitable details in a public issue
